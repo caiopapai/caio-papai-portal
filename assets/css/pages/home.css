@@ -1,0 +1,314 @@
+/* Estilos próprios da página (/). Carregado depois de base.css. */
+
+.link:hover::after { transform: scaleX(1); }
+.link:hover .arrow { transform: translateX(6px); }
+
+/* --- Header --- */
+header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px var(--gutter);
+    transition: background 0.6s var(--ease), padding 0.6s var(--ease), border-color 0.6s;
+    border-bottom: 1px solid transparent;
+    /* começa transparente sobre o hero (base.css deixa o header sólido) */
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+header.scrolled {
+    background: rgba(10, 10, 10, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding-block: 14px;
+    border-bottom-color: var(--line);
+}
+
+.brand {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+}
+header.scrolled .brand { opacity: 1; }
+nav a {
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    transition: opacity 0.4s;
+}
+nav a:hover { opacity: 1; }
+
+/* --- Hero --- */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 620px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hero-media {
+    position: absolute;
+    inset: 0;
+}
+/* Obras que se revezam na abertura (crossfade + zoom lento) */
+.slide {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: var(--pos, center);
+    /* --c / --b: contraste e brilho por obra (obras mais claras ou mais escuras) */
+    filter: contrast(var(--c, 1.1)) brightness(var(--b, 0.42));
+    opacity: 0;
+    transform: scale(calc(var(--s, 1) * 1.1));
+    transition: opacity 2.4s ease, transform 9s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.slide.active { opacity: 1; transform: scale(var(--s, 1)); }
+/* Obra de 2020: faixa estreita no meio do papel -> amplia e centraliza na faixa.
+   Em telas verticais a ampliação ficaria borrada, então ela sai da rotação. */
+.slide-strip { background-size: 200% auto; background-position: 50% 57%; }
+@media (max-aspect-ratio: 1/1) {
+    .slide-strip { display: none; }
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0) 55%, var(--bg) 100%);
+}
+
+.hero-logo {
+    position: relative;
+    z-index: 1;
+    width: clamp(260px, 34vw, 520px);
+    filter: invert(1);
+    mix-blend-mode: screen; /* fundo do logo some sobre a imagem */
+    clip-path: inset(0 1% 0 0);
+    opacity: 0;
+    animation: fadein 2.4s 0.3s var(--ease) forwards;
+}
+
+.hero-foot {
+    position: absolute;
+    z-index: 1;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: clamp(28px, 6vh, 64px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    opacity: 0;
+    animation: fadein 2s 1.2s var(--ease) forwards;
+}
+.hero-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+    line-height: 1.12;
+    margin: 14px 0 0;
+}
+.hero-title em { font-style: italic; color: var(--muted); }
+.hero-caption { text-align: right; }
+.hero-caption[hidden] { display: none; }
+.hero-caption .cap-swap { display: block; transition: opacity 0.6s ease; }
+.hero-caption .cap-swap.out { opacity: 0; }
+.hero-count { margin-left: 10px; color: var(--text); }
+.hero-caption em { font-family: var(--serif); font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: var(--text); display: block; }
+
+@keyframes fadein { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* --- Seções --- */
+section.block {
+    padding: clamp(72px, 10vw, 140px) var(--gutter) 0;
+    max-width: 1280px;
+    margin: 0 auto;
+    scroll-margin-top: 40px;
+}
+
+.section-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: clamp(36px, 5vw, 64px);
+}
+.section-head h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    line-height: 1.05;
+    margin: 10px 0 0;
+}
+.section-head h2 em { font-style: italic; }
+
+/* Livros */
+.books {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(24px, 3vw, 44px);
+}
+.book { display: flex; flex-direction: column; gap: 18px; }
+.book-cover {
+    overflow: hidden;
+    aspect-ratio: 2 / 3;
+    border-radius: var(--radius-sm);
+    background: var(--bg-2);
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9);
+}
+.book-cover img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.6s var(--ease);
+}
+.book:hover .book-cover img { transform: scale(1.04); }
+.book-meta { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.book-meta h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1.25;
+    margin: 4px 0 0;
+}
+.book-meta .link { align-self: flex-start; margin-top: auto; }
+
+/* Artes — mosaico de módulos (inspirado em nunoramos.com.br):
+   grade de módulos, espaços finos, imagens recortadas para encher o módulo,
+   título só ao passar o rato. Tamanhos: m-1x1, m-2x1 (largo), m-1x2 (alto), m-2x2. */
+.mosaic {
+    --cols: 4;
+    --gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    /* altura do módulo = 3/4 da largura de uma coluna (1.ª linha: valor aproximado para navegadores antigos) */
+    grid-auto-rows: min(14vw, 210px);
+    grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) * 0.75);
+    grid-auto-flow: dense;
+    gap: var(--gap);
+}
+#artes { container-type: inline-size; }
+.m-2x1 { grid-column: span 2; }
+.m-1x2 { grid-row: span 2; }
+.m-2x2 { grid-column: span 2; grid-row: span 2; }
+.mosaic-item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+    background: var(--bg-2);
+}
+.mosaic-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease), opacity 0.6s;
+}
+.mosaic-cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 40px 14px 12px;
+    background: linear-gradient(to top, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0));
+    color: var(--text);
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+.mosaic-item:hover img,
+.mosaic-item:focus-visible img { transform: scale(1.03); }
+.mosaic-item:hover .mosaic-cap,
+.mosaic-item:focus-visible .mosaic-cap { opacity: 1; }
+.mosaic-cap .t { font-family: var(--serif); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-size: 1rem; line-height: 1.3; }
+.mosaic-cap .label { font-size: 0.6rem; }
+/* Ecrãs de toque: sem rato, o título fica sempre visível */
+@media (hover: none) { .mosaic-cap { opacity: 1; } }
+@media (max-width: 560px) { .mosaic { --cols: 2; --gap: 6px; grid-auto-rows: 33vw; grid-auto-rows: calc((100cqw - var(--gap)) / 2 * 0.75); } }
+
+/* Statement */
+.statement {
+    padding: clamp(90px, 12vw, 160px) var(--gutter);
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: center;
+}
+.statement blockquote {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(1.35rem, 2.4vw, 2.1rem);
+    line-height: 1.35;
+    margin: 22px 0 0;
+}
+
+/* Exposições — lista tipo catálogo */
+.exhibitions { list-style: none; margin: 0; padding: 0; }
+.exhibitions li {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 24px;
+    align-items: baseline;
+    padding: 22px 18px;
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    transition: background 0.6s;
+}
+.exhibitions li:hover { background: var(--bg-2); }
+.exhibitions .year { font-family: var(--serif); font-size: 1.1rem; color: var(--muted); }
+.exhibitions .title { font-family: var(--serif); font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.3; }
+
+/* Sobre */
+.about {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(40px, 7vw, 120px);
+}
+.about-lead {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    line-height: 1.35;
+    margin: 0;
+}
+.about-lead em { color: var(--muted); }
+.about-text { font-size: 0.95rem; color: #bdb9b3; margin: 0 0 1.2em; max-width: 62ch; }
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal, .hero-logo, .hero-foot { opacity: 1; transform: none; }
+    .slide { transform: none !important; }
+}
+
+@media (max-width: 900px) {
+    header { flex-wrap: wrap; justify-content: center; padding-block: 16px; }
+    header.scrolled { padding-block: 10px; }
+    .brand { display: none; }
+    .books { grid-template-columns: repeat(2, 1fr); }
+    .about { grid-template-columns: 1fr; }
+    .exhibitions li { grid-template-columns: 1fr; gap: 6px; }
+    .hero-foot { flex-direction: column; align-items: flex-start; }
+    .hero-caption { text-align: left; }
+    .section-head { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+    .books { gap: 16px; }
+}

@@ -1,0 +1,9 @@
+# Arquivos privados ou de trabalho que não vão para o repositório
+catalog.xlsx
+_originais/
+_git-arquivo/
+assets/images/arts/Nova pasta/
+artworks/2026/*.jpg
+*.HEIC
+.DS_Store
+Thumbs.db

@@ -1,0 +1,187 @@
+/* Estilos próprios da página (/artwork/). Carregado depois de base.css. */
+
+.link:hover::after { transform: scaleX(1); }
+
+/* --- Detalhe: imagem + ficha técnica --- */
+.detail {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(110px, 12vw, 150px) var(--gutter) 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+    gap: clamp(36px, 5vw, 80px);
+    align-items: start;
+}
+/* --- Carrossel: obra / na parede, no mesmo lugar --- */
+.carousel { position: relative; }
+.slides {
+    position: relative;
+    height: min(74vh, 680px);
+}
+.slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease, visibility 0.7s;
+}
+.slide.active { opacity: 1; visibility: visible; }
+.slide img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.95);
+}
+.wall-scene { width: 100%; display: flex; justify-content: center; min-height: 0; }
+.wall-scene svg { display: block; width: 100%; height: auto; max-height: calc(min(74vh, 680px) - 40px); }
+
+.carousel-btn {
+    position: absolute;
+    top: calc(min(74vh, 680px) / 2);
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(10, 10, 10, 0.65);
+    color: var(--text);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.4s, color 0.4s, border-color 0.4s;
+}
+.carousel-btn:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.carousel-btn.prev { left: 0; }
+.carousel-btn.next { right: 0; }
+
+.carousel-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+}
+.carousel-tabs button {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(236, 233, 228, 0.3);
+    background: transparent;
+    color: var(--text);
+    font: 400 0.62rem/1 var(--sans);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.4s, color 0.4s, border-color 0.4s;
+}
+.carousel-tabs button[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+.sheet { position: sticky; top: 100px; }
+.sheet h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    line-height: 1.1;
+    margin: 10px 0 32px;
+}
+.back { margin-bottom: 36px; color: var(--muted); }
+#art-year { display: block; }
+.back:hover { color: var(--text); }
+
+.spec-list { margin: 0 0 36px; border-top: 1px solid var(--line); }
+.spec-list > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+.spec-list dt { grid-column: 1 / -1; }
+.spec-list dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.35;
+}
+.spec-list .price {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+    align-self: center;
+}
+.is-empty { color: var(--muted); font-style: italic; }
+
+/* Aviso enquanto data/artworks.js tiver dados fictícios (OBRAS_MOCK = true) */
+.mock-note {
+    display: table; /* linha própria, largura do conteúdo */
+    margin-bottom: 24px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px dashed rgba(236, 233, 228, 0.4);
+    color: var(--muted);
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+/* Situação do original: pílula monocromática */
+.pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(236, 233, 228, 0.35);
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+.pill.available { background: var(--text); color: var(--bg); border-color: var(--text); }
+.pill.sold { color: var(--muted); border-style: dashed; }
+
+.btn-buy {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: transform 0.4s var(--ease), opacity 0.4s;
+}
+.btn-buy:hover { transform: translateY(-2px); opacity: 0.9; }
+
+/* --- Obra não encontrada --- */
+.not-found {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+    padding: 140px var(--gutter) 0;
+}
+.not-found h1 { font-family: var(--serif); font-weight: 300; font-size: 2.2rem; margin: 0; }
+
+@media (max-width: 900px) {
+    .detail { grid-template-columns: 1fr; padding-top: 140px; }
+    .sheet { position: static; }
+    .slides { height: auto; aspect-ratio: 4 / 5; }
+    .carousel-btn { top: auto; bottom: -2px; transform: none; width: 40px; height: 40px; }
+}

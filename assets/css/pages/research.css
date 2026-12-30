@@ -1,0 +1,94 @@
+/* Estilos próprios da página (/research/). Carregado depois de base.css. */
+
+/* --- Filtros por categoria --- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 var(--gutter);
+    margin: 0 auto clamp(48px, 6vw, 80px);
+}
+.filter {
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(236, 233, 228, 0.3);
+    background: transparent;
+    color: var(--text);
+    font: 400 0.66rem/1 var(--sans);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.4s, color 0.4s, border-color 0.4s;
+}
+.filter:hover { border-color: var(--text); }
+.filter[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* --- Feed estilo Medium --- */
+.feed {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+.feed-list { border-top: 1px solid var(--line); }
+.post { border-bottom: 1px solid var(--line); }
+
+.post-link {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+    padding: clamp(32px, 4vw, 48px) 0;
+}
+.post-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+    line-height: 1.2;
+    margin: 12px 0 12px;
+    transition: color 0.4s;
+}
+.post-excerpt {
+    font-size: 0.95rem;
+    color: #bdb9b3;
+    margin: 0 0 22px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.post-link:hover .link::after { transform: scaleX(1); }
+.post-link:hover .link .arrow { transform: translateX(6px); }
+
+.post-thumb {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-2);
+}
+.post-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.6s var(--ease);
+}
+.post-link:hover .post-thumb img { transform: scale(1.04); }
+/* Sem imagem ainda: bloco suave no lugar de uma imagem quebrada */
+.post-thumb.is-empty {
+    background: linear-gradient(135deg, #151514 0%, #0e0e0d 100%);
+    border: 1px solid var(--line);
+}
+
+.feed-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    /* Imagem em cima do texto */
+    .post-link { grid-template-columns: 1fr; gap: 22px; }
+    .post-thumb { order: -1; }
+}

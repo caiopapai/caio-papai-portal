@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <!-- V1: página escondida (STORY 15). Redireciona para a Home; apague estas 2 linhas para voltar a mostrar a página. -->
+    <meta http-equiv="refresh" content="0; url=../">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obra — Caio Papai</title>
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="../assets/images/icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="../assets/images/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css?v=2026-12-30-3">
+    <link rel="stylesheet" href="../assets/css/pages/artwork.css?v=2026-12-30-3">
+</head>
+<body>
+
+    <header>
+        <a href="../" class="brand">Caio Papai</a>
+        <nav>
+            <a href="../">Início</a>
+            <a href="../books/">Livros</a>
+            <a data-v1="hidden" href="../artworks/" class="active">Obras</a>
+            <a data-v1="hidden" href="../research/">Pesquisas</a>
+            <a href="../#exibicoes">Exposições</a>
+            <a href="../#sobre">Sobre</a>
+        </nav>
+        <div class="lang-menu">
+            <a href="#" class="active">PT</a>
+            <a data-v1="hidden" href="#">EN</a>
+            <a data-v1="hidden" href="#">ES</a>
+        </div>
+    </header>
+
+    <main class="detail" id="detail" hidden>
+        <section class="carousel" id="carousel" aria-roledescription="carrossel">
+            <div class="slides">
+                <figure class="slide active" data-label="Obra">
+                    <img id="art-img" src="" alt="">
+                </figure>
+                <figure class="slide" id="slide-wall" data-label="Na parede" hidden>
+                    <div class="wall-scene" id="wall-scene"></div>
+                    <figcaption class="label" id="wall-legend"></figcaption>
+                </figure>
+            </div>
+            <button type="button" class="carousel-btn prev" aria-label="Anterior" hidden>←</button>
+            <button type="button" class="carousel-btn next" aria-label="Próximo" hidden>→</button>
+            <div class="carousel-tabs" role="tablist" hidden></div>
+        </section>
+
+        <aside class="sheet">
+            <span class="mock-note" id="mock-note" hidden>Dados de exemplo</span>
+            <a href="../artworks/" class="link back" id="back">← Obras</a>
+            <span class="label" id="art-year"></span>
+            <h1 id="art-title"></h1>
+
+            <dl class="spec-list">
+                <div><dt class="label">Técnica</dt><dd id="f-tech"></dd></div>
+                <div><dt class="label">Dimensões</dt><dd id="f-dims"></dd></div>
+                <div><dt class="label">Original</dt><dd id="f-orig"></dd><span class="price" id="f-orig-price"></span></div>
+                <div><dt class="label">Impressões limitadas</dt><dd id="f-prints"></dd><span class="price" id="f-prints-price"></span></div>
+            </dl>
+
+            <a class="btn-buy" id="buy" href="#" target="_blank" rel="noopener" hidden>Comprar na Saatchi Art <span aria-hidden="true">→</span></a>
+        </aside>
+    </main>
+
+    <section class="not-found" id="not-found" hidden>
+        <span class="label">Obras</span>
+        <h1>Obra não encontrada</h1>
+        <a href="../artworks/" class="link">Ver todas as obras →</a>
+    </section>
+
+    <footer>
+        <img class="footer-logo" src="../assets/images/logo_home.png" alt="Caio Papai">
+        <div class="footer-nav">
+            <a href="../">Início</a>
+            <a href="../books/">Livros</a>
+            <a data-v1="hidden" href="../artworks/">Obras</a>
+            <a data-v1="hidden" href="../research/">Pesquisas</a>
+            <a href="../#exibicoes">Exposições</a>
+            <a href="../#sobre">Sobre</a>
+        </div>
+        <span class="label">&copy; 2026 Caio Papai — Todos os direitos reservados</span>
+    </footer>
+
+    <script src="../assets/js/main.js?v=2026-12-30-3"></script>
+    <!-- Dados de todas as obras: edite data/artworks.js -->
+    <script src="../data/artworks.js?v=2026-12-30-3"></script>
+    <script src="../assets/js/pages/artwork.js?v=2026-12-30-3"></script>
+
+</body>
+</html>

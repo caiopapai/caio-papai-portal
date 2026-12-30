@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <!-- V1: página escondida (STORY 16). Redireciona para a Home; apague estas 2 linhas para voltar a mostrar a página. -->
+    <meta http-equiv="refresh" content="0; url=../">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisas — Caio Papai</title>
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="../assets/images/icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="../assets/images/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css?v=2026-12-30-3">
+    <link rel="stylesheet" href="../assets/css/pages/research.css?v=2026-12-30-3">
+</head>
+<body>
+
+    <header>
+        <a href="../" class="brand">Caio Papai</a>
+        <nav>
+            <a href="../">Início</a>
+            <a href="../books/">Livros</a>
+            <a data-v1="hidden" href="../artworks/">Obras</a>
+            <a data-v1="hidden" href="../research/" class="active" aria-current="page">Pesquisas</a>
+            <a href="../#exibicoes">Exposições</a>
+            <a href="../#sobre">Sobre</a>
+        </nav>
+        <div class="lang-menu">
+            <a href="#" class="active">PT</a>
+            <a data-v1="hidden" href="#">EN</a>
+            <a data-v1="hidden" href="#">ES</a>
+        </div>
+    </header>
+
+    <section class="intro">
+        <span class="label">Ensaios, notas e processo</span>
+        <h1>Pesquisas</h1>
+    </section>
+
+    <div class="filters" role="group" aria-label="Filtrar por categoria">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">Todos</button>
+        <button type="button" class="filter" data-filter="pesquisa" aria-pressed="false">Pesquisa</button>
+        <button type="button" class="filter" data-filter="notas" aria-pressed="false">Notas de escrita</button>
+        <button type="button" class="filter" data-filter="processo" aria-pressed="false">Processo</button>
+    </div>
+
+    <main class="feed">
+        <!-- Os textos vêm de posts.js (edite lá) -->
+        <div class="feed-list">
+        <p class="feed-empty" hidden>Nenhum texto nesta categoria ainda.</p>
+        </div>
+    </main>
+
+    <footer>
+        <img class="footer-logo" src="../assets/images/logo_home.png" alt="Caio Papai">
+        <div class="footer-nav">
+            <a href="../">Início</a>
+            <a href="../books/">Livros</a>
+            <a data-v1="hidden" href="../artworks/">Obras</a>
+            <a data-v1="hidden" href="../research/">Pesquisas</a>
+            <a href="../#exibicoes">Exposições</a>
+            <a href="../#sobre">Sobre</a>
+        </div>
+        <span class="label">&copy; 2026 Caio Papai — Todos os direitos reservados</span>
+    </footer>
+
+    <script src="../assets/js/main.js?v=2026-12-30-3"></script>
+    <!-- Todos os textos: edite data/posts.js -->
+    <script src="../data/posts.js?v=2026-12-30-3"></script>
+    <script src="../assets/js/pages/research.js?v=2026-12-30-3"></script>
+
+</body>
+</html>

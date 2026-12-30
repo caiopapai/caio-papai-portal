@@ -1,0 +1,175 @@
+/*
+ * Estilos compartilhados por todas as páginas do portal.
+ * Cada página carrega este arquivo antes do seu CSS próprio
+ * (assets/css/pages/<página>.css), que pode sobrescrever as regras daqui.
+ */
+
+/* --- Tokens (cores, fontes, medidas) --- */
+:root {
+    --bg: #0a0a0a;
+    --bg-2: #111110;
+    --text: #ece9e4;
+    --muted: #8d8a85;
+    --line: rgba(236, 233, 228, 0.14);
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --gutter: clamp(20px, 5vw, 80px);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    color-scheme: dark;
+}
+
+/* --- Base --- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    /* Serifa com pontas arredondadas (eixo SOFT da Fraunces); a Inter ignora */
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+
+/* --- Rótulo em caixa alta --- */
+.label {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* --- Link com sublinhado animado --- */
+.link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    padding-bottom: 6px;
+}
+.link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 100%; height: 1px;
+    background: currentColor;
+    transform: scaleX(0.35);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease);
+}
+.link .arrow { transition: transform 0.7s var(--ease); }
+
+/* --- Header (sólido; a homepage sobrescreve para começar transparente) --- */
+header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px var(--gutter);
+    background: rgba(10, 10, 10, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+nav { display: flex; gap: clamp(16px, 2.6vw, 40px); }
+nav a {
+    position: relative;
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    transition: opacity 0.4s;
+}
+nav a:hover, nav a.active { opacity: 1; }
+nav a.active::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0.24em; bottom: -6px;
+    height: 1px;
+    background: currentColor;
+}
+
+.lang-menu { display: flex; gap: 12px; font-size: 0.65rem; letter-spacing: 0.2em; }
+.lang-menu a { color: var(--muted); transition: color 0.4s; }
+.lang-menu a:hover, .lang-menu a.active { color: var(--text); }
+
+/* --- Abertura das páginas internas (logo + rótulo + título) --- */
+.intro {
+    padding: clamp(88px, 8vw, 104px) var(--gutter) clamp(32px, 4vw, 48px);
+    text-align: center;
+}
+.intro h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 1.05;
+    margin: 12px 0 0;
+}
+
+/* --- Footer --- */
+footer {
+    margin-top: clamp(90px, 12vw, 160px);
+    padding: clamp(60px, 8vw, 100px) var(--gutter) 40px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+}
+.footer-logo {
+    width: clamp(200px, 22vw, 300px);
+    margin: 0 auto 48px;
+    filter: invert(1);
+    mix-blend-mode: screen;
+    clip-path: inset(0 1% 0 0);
+    opacity: 0.85;
+}
+.footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 36px; margin-bottom: 56px; }
+.footer-nav a { font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); transition: color 0.4s; }
+.footer-nav a:hover { color: var(--text); }
+
+/* --- Revelar ao rolar --- */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.4s var(--ease), transform 1.4s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+}
+
+/* --- Telas menores: menu centralizado em várias linhas --- */
+@media (max-width: 900px) {
+    header { flex-wrap: wrap; justify-content: center; padding-block: 10px; }
+    .brand { display: none; }
+    nav { flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+    .intro { padding-top: 100px; }
+}
+
+/* --- Versão 1 (STORY 13) ---
+   Elementos marcados com data-v1="hidden" ficam escondidos até a página ou o idioma ficar pronto.
+   Para voltar a mostrar um item, remova o atributo data-v1="hidden" dele no HTML. */
+[data-v1="hidden"] { display: none !important; }

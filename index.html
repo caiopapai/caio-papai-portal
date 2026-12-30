@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caio Papai — Escritor & Artista Visual</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="assets/images/icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/images/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css?v=2026-12-30-3">
+    <link rel="stylesheet" href="assets/css/pages/home.css?v=2026-12-30-3">
+</head>
+<body>
+
+    <header id="top">
+        <a href="./" class="brand">Caio Papai</a>
+        <nav>
+            <a href="./" class="active" aria-current="page">Início</a>
+            <a href="books/">Livros</a>
+            <a data-v1="hidden" href="artworks/">Obras</a>
+            <a data-v1="hidden" href="research/">Pesquisas</a>
+            <a href="#exibicoes">Exposições</a>
+            <a href="#sobre">Sobre</a>
+        </nav>
+        <div class="lang-menu">
+            <a href="#" class="active">PT</a>
+            <a data-v1="hidden" href="#">EN</a>
+            <a data-v1="hidden" href="#">ES</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-media" aria-hidden="true">
+            <div class="slide active" data-title="Sem título" data-year="2026"
+                 style="background-image: url('assets/images/home/parede-verde.jpg'); --pos: center 45%; --b: 0.6;"></div>
+            <div class="slide" data-title="Sem título" data-year="2026"
+                 style="background-image: url('assets/images/home/parede-rosa.jpg'); --pos: center; --b: 0.55;"></div>
+            <div class="slide" data-title="Baleia e seus navios" data-year="2017"
+                 style="background-image: url('assets/images/arts/2017/Baleia%20e%20seus%20navios.jpg'); --pos: center 40%;"></div>
+            <div class="slide" data-title="Tropas" data-year="2017"
+                 style="background-image: url('assets/images/arts/2017/Caio%20Papai%20-%20tropas.jpg'); --pos: center 60%; --s: 1.06; --b: 0.58; --c: 1.3;"></div>
+            <div class="slide" data-title="Derrubou" data-year="2014"
+                 style="background-image: url('assets/images/arts/2014/6_derrubou.jpg'); --pos: center 35%;"></div>
+            <div class="slide slide-strip" data-title="Sem título" data-year="2020"
+                 style="background-image: url('assets/images/arts/2020/IMG_20200829_125907065.jpg');"></div>
+        </div>
+        <img class="hero-logo" src="assets/images/logo_home.png" alt="Caio Papai">
+        <div class="hero-foot">
+            <div>
+                <span class="label">Escritor &amp; Artista Visual — Porto</span>
+                <p class="hero-title">Entre a palavra<br><em>e a pintura.</em></p>
+            </div>
+            <!-- V1: legenda escondida (STORY 14). Para voltar a mostrar, remova o atributo hidden. -->
+            <a href="artworks/" class="hero-caption label" hidden>
+                <span class="cap-swap">Em destaque<span class="hero-count" id="hero-count">01 / 06</span></span>
+                <em class="cap-swap" id="hero-title" aria-live="polite">Sem título, 2026</em>
+            </a>
+        </div>
+    </section>
+
+    <section class="block" id="livros">
+        <div class="section-head reveal">
+            <div>
+                <span class="label">01 — Literatura</span>
+                <h2>Livros</h2>
+            </div>
+            <a href="books/" class="link">Todos os livros <span class="arrow">→</span></a>
+        </div>
+        <div class="books">
+            <article class="book reveal">
+                <div class="book-cover"><img src="assets/images/books/alem_do_muro_vermelho.png" alt="Capa de Além do muro vermelho"></div>
+                <div class="book-meta">
+                    <div>
+                        <span class="label">Caio Papai</span>
+                        <h3>Além do muro vermelho</h3>
+                    </div>
+                    <a href="books/#alem-do-muro-vermelho" class="link">Adquirir <span class="arrow">→</span></a>
+                </div>
+            </article>
+            <article class="book reveal">
+                <div class="book-cover"><img src="assets/images/books/o_despertar_cover.jpg" alt="Capa de O Despertar"></div>
+                <div class="book-meta">
+                    <div>
+                        <span class="label">Caio Papai</span>
+                        <h3>O Despertar</h3>
+                    </div>
+                    <a href="books/#o-despertar" class="link">Adquirir <span class="arrow">→</span></a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="block" id="artes">
+        <div class="section-head reveal">
+            <div>
+                <span class="label">02 — Artes plásticas</span>
+                <h2>Obras <em>selecionadas</em></h2>
+            </div>
+            <a data-v1="hidden" href="artworks/" class="link">Acervo completo <span class="arrow">→</span></a>
+        </div>
+        <!-- Mosaico (inspirado em nunoramos.com.br). As obras e os tamanhos vêm de data/featured.js -->
+        <div class="mosaic reveal" id="featured"></div>
+    </section>
+
+    <div class="statement reveal">
+        <span class="label">Poética</span>
+        <blockquote>“Um diálogo constante entre a tradição dos autores clássicos e as provocações da arte contemporânea.”</blockquote>
+    </div>
+
+    <section class="block" id="exibicoes" style="padding-top: 0;">
+        <div class="section-head reveal">
+            <div>
+                <span class="label">03 — Percurso</span>
+                <h2>Exposições</h2>
+            </div>
+        </div>
+        <ul class="exhibitions reveal">
+            <li>
+                <span class="year">2017</span>
+                <span class="title">Mostra Paralela de Junho</span>
+                <span class="label">Casa da Xiclet — 155</span>
+            </li>
+        </ul>
+    </section>
+
+    <section class="block" id="sobre">
+        <div class="section-head reveal">
+            <div>
+                <span class="label">04 — O artista</span>
+                <h2>Sobre</h2>
+            </div>
+        </div>
+        <div class="about">
+            <p class="about-lead reveal">Caio Papai <em>(São Paulo, 1988)</em> é escritor e artista visual, radicado no Porto, Portugal.</p>
+            <div class="reveal">
+                <p class="about-text">
+                    Sua produção literária, que transita entre o romance e a poesia, é indissociável de sua pesquisa plástica.
+                    Cursou Artes Visuais pela Escola Panamericana e com especialização em Poética da Arte pelo atelier Cozinha da Pintura, Caio articula um diálogo constante entre a tradição dos autores clássicos e as provocações da arte contemporânea.
+                </p>
+                <p class="about-text">
+                    Sua escrita, iniciada em 2008, hoje integra um ecossistema criativo que une o background tecnológico à densidade da pintura e da palavra.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img class="footer-logo" src="assets/images/logo_home.png" alt="Caio Papai">
+        <div class="footer-nav">
+            <a href="./">Início</a>
+            <a href="books/">Livros</a>
+            <a data-v1="hidden" href="artworks/">Obras</a>
+            <a data-v1="hidden" href="research/">Pesquisas</a>
+            <a href="#exibicoes">Exposições</a>
+            <a href="#sobre">Sobre</a>
+        </div>
+        <span class="label">&copy; 2026 Caio Papai — Todos os direitos reservados</span>
+    </footer>
+
+    <script src="assets/js/main.js?v=2026-12-30-3"></script>
+    <script src="data/artworks.js?v=2026-12-30-3"></script>
+    <script src="data/featured.js?v=2026-12-30-3"></script>
+    <script src="assets/js/pages/home.js?v=2026-12-30-3"></script>
+
+</body>
+</html>
