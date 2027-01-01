@@ -12,12 +12,16 @@
  * um múltiplo de 4: 1x1 = 1, 2x1 e 1x2 = 2, 2x2 = 4.
  */
 window.FEATURED = [
-    { id: "2014-01", size: "2x2" },  // Clockphante
-    { id: "2014-03", size: "2x1" },  // Pássaro
-    { id: "2014-04", size: "1x2" },  // Tropas
-    { id: "2015-11", size: "1x2" },  // Peixe
-    { id: "2017-01", size: "1x1" },  // Aves e barcos
-    { id: "2017-03", size: "1x1" },  // Baleia e seus navios II
+    { id: "2014-03", size: "2x2" },  // Pássaro
+    { id: "2015-07", size: "1x2" },  // Mode
+    { id: "2015-19", size: "1x2" },  // Inco 4
+    { id: "2014-12", size: "1x1" },  // Pixel
+    { id: "2020-03", size: "1x2" },  // Sem título (veado), 2020
+    { id: "2017-02", size: "2x2" },  // Baleia e seus navios
+    { id: "2017-04", size: "1x1" },  // Tropas, 2017
+    { id: "2020-02", size: "1x1" },  // Sem título (soldados), 2020
+    { id: "2016-04", size: "2x1" },  // Sem título (comp), 2016
+    { id: "2026-01", size: "1x1" },  // Sem título (parede rosa), 2026
 ];
 
 // Versão 1: as obras do mosaico não abrem a página da obra (a página Obras ainda está escondida).

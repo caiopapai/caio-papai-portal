@@ -168,6 +168,10 @@ footer {
     nav { flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
     .intro { padding-top: 100px; }
 }
+@media (max-width: 480px) {
+    nav { gap: 8px 14px; }
+    nav a { font-size: 0.62rem; letter-spacing: 0.14em; }
+}
 
 /* --- Versão 1 (STORY 13) ---
    Elementos marcados com data-v1="hidden" ficam escondidos até a página ou o idioma ficar pronto.

@@ -246,3 +246,18 @@ Decisions (2026-12-30):
 - Done when: `data/posts.js` has only real texts and images (no example posts or missing images).
 - To bring back: remove `data-v1="hidden"` from the "Pesquisas" links (header and footer of every page) and delete the 2 redirect lines at the top of `research/index.html` and `research/post/index.html`.
 - Status: backlog.
+
+## STORY 17 - Contact page
+As the portal owner
+I want a contact page where visitors can write to me
+So that galleries, buyers and press can reach me easily
+
+Context:
+Backlog. The page exists at `contact/` with a form (name, email, message, consent checkbox, bot trap, size limits, text handled only as plain text), but it is inactive and hidden in V1.
+
+Decisions (2027-01-01):
+- Open question: how messages are delivered. Options considered: (a) a plain mailto link with the address obfuscated, no third party; (b) a form service such as Web3Forms or Formspree (data goes through an outside company; Web3Forms keeps submissions for 3 years by default, can be set to 7 days); (c) a small PHP script on a Hostinger web hosting plan (paid; data stays with Hostinger; we maintain the code).
+- No email address is written in the code until this is decided.
+- To bring back: remove `data-v1="hidden"` from the "Contato" links (header and footer of every page); delete the 2 redirect lines at the top of `contact/index.html`; set `ENDPOINT` in `assets/js/pages/contact.js` and the key/action in the form; add the delivery host to `connect-src` and `form-action` in the Content-Security-Policy of every page.
+- Status: backlog.
+

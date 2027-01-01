@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+    <!-- Versão 1: página escondida (STORY 17). Apague as 2 linhas abaixo para voltar a mostrar. -->
+    <meta http-equiv="refresh" content="0; url=../">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato — Caio Papai</title>
+    <meta name="description" content="Fale com Caio Papai: exposições, encomendas, imprensa.">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="../assets/images/icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="../assets/images/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/css/fonts.css?v=2027-01-01">
+    <link rel="stylesheet" href="../assets/css/base.css?v=2027-01-01-2">
+    <link rel="stylesheet" href="../assets/css/pages/contact.css?v=2027-01-01-2">
+</head>
+<body>
+
+    <header>
+        <a href="../" class="brand">Caio Papai</a>
+        <nav>
+            <a href="../">Início</a>
+            <a href="../books/">Livros</a>
+            <a data-v1="hidden" href="../artworks/">Obras</a>
+            <a data-v1="hidden" href="../research/">Pesquisas</a>
+            <a href="../#exibicoes">Exposições</a>
+            <a href="../#sobre">Sobre</a>
+            <a data-v1="hidden" href="../contact/" class="active" aria-current="page">Contato</a>
+        </nav>
+        <div class="lang-menu">
+            <a href="#" class="active">PT</a>
+            <a data-v1="hidden" href="#">EN</a>
+            <a data-v1="hidden" href="#">ES</a>
+        </div>
+    </header>
+
+    <section class="intro">
+        <span class="label">Fale comigo</span>
+        <h1>Contato</h1>
+        <p class="contact-lead">Exposições, encomendas, imprensa ou só uma conversa: <em>escreva-me.</em></p>
+    </section>
+
+    <main class="contact-page reveal">
+        <!-- Formulário inativo (STORY 17): falta escolher o serviço de envio e o endereço de destino. -->
+        <form id="contact-form" class="contact-form" action="#" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="ACCESS_KEY_AQUI">
+            <input type="hidden" name="subject" value="Nova mensagem pelo site">
+            <input type="hidden" name="from_name" value="Site Caio Papai">
+            <!-- Armadilha para robôs: fica invisível; se vier marcada, o envio é ignorado -->
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <label class="field">
+                <span class="label">Nome</span>
+                <input type="text" name="name" required maxlength="100" autocomplete="name">
+            </label>
+            <label class="field">
+                <span class="label">E-mail</span>
+                <input type="email" name="email" required maxlength="200" autocomplete="email">
+            </label>
+            <label class="field">
+                <span class="label">Mensagem</span>
+                <textarea name="message" required maxlength="3000" rows="6"></textarea>
+            </label>
+            <label class="consent">
+                <input type="checkbox" name="consent" required>
+                <span>Aceito que os meus dados sejam usados apenas para responder a esta mensagem.</span>
+            </label>
+            <button type="submit" class="btn-send">Enviar <span class="arrow">→</span></button>
+            <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <footer>
+        <img class="footer-logo" src="../assets/images/logo_home.png" alt="Caio Papai">
+        <div class="footer-nav">
+            <a href="../">Início</a>
+            <a href="../books/">Livros</a>
+            <a data-v1="hidden" href="../artworks/">Obras</a>
+            <a data-v1="hidden" href="../research/">Pesquisas</a>
+            <a href="../#exibicoes">Exposições</a>
+            <a href="../#sobre">Sobre</a>
+            <a data-v1="hidden" href="../contact/">Contato</a>
+        </div>
+        <span class="label">&copy; 2026 Caio Papai — Todos os direitos reservados</span>
+    </footer>
+
+
+    <script src="../assets/js/main.js?v=2026-12-30-3"></script>
+    <script src="../assets/js/pages/contact.js?v=2027-01-01"></script>
+
+</body>
+</html>

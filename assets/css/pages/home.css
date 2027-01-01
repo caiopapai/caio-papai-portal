@@ -309,6 +309,12 @@ section.block {
     .section-head { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 480px) {
+    nav { gap: 8px 14px; }
+    nav a { font-size: 0.62rem; letter-spacing: 0.14em; }
+}
+
 @media (max-width: 560px) {
     .books { gap: 16px; }
 }
+
